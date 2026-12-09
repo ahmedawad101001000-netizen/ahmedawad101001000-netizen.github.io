@@ -1,0 +1,69 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: "!contains(github.event.head_commit.message, 'build: render')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Bring in the published files (first run only)
+        run: node scripts/import-assets.mjs
+
+      - name: Commit the imported files
+        run: |
+          git config user.name "panel"
+          git config user.email "panel@users.noreply.github.com"
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "import: published files"
+            git push
+          fi
+
+      - name: Build index.html
+        run: node build.mjs
+
+      - name: Commit the built page
+        run: |
+          git config user.name "panel"
+          git config user.email "panel@users.noreply.github.com"
+          git add index.html
+          if ! git diff --quiet --cached; then
+            git commit -m "build: render index.html"
+            git push
+          fi
+
+      - name: Assemble the site
+        run: |
+          mkdir -p _site
+          rsync -a \
+            --exclude='.git' --exclude='.github' --exclude='src' --exclude='scripts' \
+            --exclude='_site' --exclude='build.mjs' --exclude='content.json' \
+            --exclude='*.md' --exclude='node_modules' \
+            ./ _site/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - uses: actions/deploy-pages@v4
