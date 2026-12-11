@@ -310,10 +310,11 @@ render();
  <span class="spk" style="left:12%;top:36%"><svg class="su"><use href="#spark"/></svg></span><span class="spk" style="right:10%;top:30%;animation-delay:-1s"><svg class="su"><use href="#spark"/></svg></span><span class="spk" style="left:70%;top:76%;animation-delay:-2s;font-size:22px"><svg class="su"><use href="#spark"/></svg></span><span class="spk" style="left:6%;top:82%;animation-delay:-.5s;font-size:20px"><svg class="su"><use href="#spark"/></svg></span>
  <div class="kick rv"><svg class="su"><use href="#diamond"/></svg> {{letter.kicker}}</div><h2 class="h2 rv">{{letter.title}}</h2>
  <div class="env rv" id="env">
-  <div class="lt"><h3><svg class="su"><use href="#spade"/></svg> {{letter.h}} <svg class="su"><use href="#spade"/></svg></h3><p>{{letter.p1}}<br>{{letter.p2}}<br>ومع كل اللي يشوفه، حتى بعد ما المشروع نفسه يخلص.<br>{{letter.p3}}</p><div class="sg">{{letter.sign}}<small>أحمد عوض</small></div></div>
+  <div class="eback"></div>
+  <div class="epk"><div class="lt"><h3><svg class="su"><use href="#spade"/></svg> {{letter.h}} <svg class="su"><use href="#spade"/></svg></h3><p>{{letter.p1}}<br>{{letter.p2}}<br>ومع كل اللي يشوفه، حتى بعد ما المشروع نفسه يخلص.<br>{{letter.p3}}</p><div class="sg">{{letter.sign}}<small>أحمد عوض</small></div></div></div>
   <div class="eb"></div>
   <div class="eline"><svg viewBox="0 0 600 235" preserveAspectRatio="none"><path d="M0 0 L300 94 L600 0" fill="none" stroke="#B98A2A" stroke-width="3"/><rect x="1.500" y="1.500" width="597" height="232" rx="20" fill="none" stroke="rgba(255,255,255,.06)"/></svg></div>
-  <div class="seal"><svg class="su"><use href="#spade"/></svg></div>
+  <div class="eflap"><i></i><div class="seal"><svg class="su"><use href="#spade"/></svg></div></div>
  </div>
 </div></section>
 </main>
@@ -1470,7 +1471,26 @@ paint();
 })();</script>
 
 <script id="imgdims">window.__IW={{{imgdims_json}}};</script>
-<style id="guard-css">#csmedia img,#csmedia video,#work .wcv img,#work .wc img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;user-drag:none}#scguard{position:fixed;z-index:9999;background:#070b16;border-radius:18px;pointer-events:none;opacity:0;transition:opacity .12s linear}#scguard.on{opacity:1}</style>
+<style id="guard-css">#csmedia img,#csmedia video,#work .wcv img,#work .wc img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;user-drag:none}#scguard{position:fixed;z-index:9999;background:#070b16;border-radius:18px;pointer-events:none;opacity:0;transition:opacity .12s linear}#scguard.on{opacity:1}
+/* ==== LETTER: the card comes out of the envelope (patch) ==== */
+#letter .env{position:relative;width:min(600px,90vw);height:min(235px,38vw);margin:clamp(300px,44vw,520px) auto 0;padding:0;
+ perspective:1500px;perspective-origin:50% 0%}
+#letter .eback{position:absolute;inset:0;border-radius:0 0 20px 20px;background:linear-gradient(180deg,#0F1D57,#0A1340);
+ z-index:1;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+#letter .epk{position:absolute;left:0;right:0;bottom:0;top:-1800px;overflow:hidden;z-index:2;background:none;border:0;border-radius:0;padding:0;margin:0;box-shadow:none;max-width:none}
+#letter .lt{position:absolute;left:50%;bottom:calc(var(--envh,235px) - 40px);width:min(500px,84vw);margin-left:0;
+ transform:translateX(-50%) translateY(var(--ty,0px));transition:none;will-change:transform}
+#letter .env.in .lt,#letter .env:hover .lt{transform:translateX(-50%) translateY(var(--ty,0px))}
+#letter .eb{position:absolute;inset:0;z-index:3}
+#letter .eline{z-index:4}
+#letter .eflap{position:absolute;left:0;right:0;top:0;height:44%;z-index:5;transform-origin:top center;
+ transform:rotateX(var(--flap,0deg));backface-visibility:hidden;will-change:transform}
+#letter .eflap i{display:block;width:100%;height:100%;background:linear-gradient(180deg,#22357F,#152A78);
+ clip-path:polygon(0 0,100% 0,50% 100%);box-shadow:inset 0 -1px 0 rgba(185,138,42,.3);backface-visibility:hidden}
+#letter .seal{top:100%;bottom:auto;margin-top:-39px}
+@media(max-width:980px){#letter .env{margin-top:clamp(340px,120vw,620px)}}
+@media(prefers-reduced-motion:reduce){#letter .lt{transform:translateX(-50%) translateY(0)}}
+</style>
 <div id="scguard" aria-hidden="true"></div>
 <script id="guard-js">(function () {
 'use strict';
@@ -1578,4 +1598,32 @@ if(x)x.addEventListener("click",function(e){e.preventDefault();e.stopPropagation
 if(b)b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();
 if(!deferred){hide();return}deferred.prompt();deferred.userChoice.then(function(){deferred=null;hide()}).catch(function(){deferred=null;hide()})});
 })();
-</script></body></html>
+</script><script>
+/* LETTER: the card comes out of the envelope (patch) */
+(function(){
+ var env=document.getElementById('env'); if(!env) return;
+ var card=env.querySelector('.lt'), flap=env.querySelector('.eflap'); if(!card||!flap) return;
+ var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches, cardH=0;
+ function measure(){
+   cardH=card.offsetHeight;
+   env.style.setProperty('--envh',env.offsetHeight+'px');
+   env.style.marginTop=Math.max(cardH+20, innerWidth>980?300:340)+'px';
+ }
+ function paint(p){
+   if(RM) p=1;
+   p=p<0?0:(p>1?1:p);
+   var fp=Math.min(1,p/0.42), rp=Math.max(0,Math.min(1,(p-0.18)/0.82));
+   flap.style.setProperty('--flap',(-168*fp).toFixed(2)+'deg');
+   card.style.setProperty('--ty',(cardH*(1-rp)).toFixed(1)+'px');
+ }
+ function onScroll(){
+   var r=env.getBoundingClientRect(), vh=innerHeight;
+   paint((vh*0.94-r.top)/(vh*0.94-vh*0.58));
+ }
+ measure(); onScroll();
+ addEventListener('scroll',onScroll,{passive:true});
+ addEventListener('resize',function(){measure();onScroll();});
+ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){measure();onScroll();});
+})();
+</script>
+</body></html>
