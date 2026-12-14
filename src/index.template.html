@@ -1897,4 +1897,15 @@ if(standalone||webview){d.style.setProperty('--sat',(/iPhone|iPad|iPod/i.test(ua
 #brief .fm input,#brief .fm select,#brief .fm textarea{padding:28px 14px 10px!important;margin-top:0!important}
 #brief .fm select{height:auto!important}
 </style>
+<style id="heroframe">
+/* desktop hero photo: same crop + same scale-to-ring as the 390 composition.
+   The photo box now carries the image's own aspect (1400x2100) instead of being
+   stretched to the hero height, so nothing is cropped vertically and the ring
+   sits on the photo exactly like it does on mobile. */
+@media (min-width:981px){
+ #hero .por{top:90px!important;bottom:auto!important;height:auto!important;aspect-ratio:1400/2100}
+ #hero .por .porS{object-position:50% 42%}
+ #hero .por .hlo{width:96%;top:30%}
+}
+</style>
 </body></html>
