@@ -1908,4 +1908,11 @@ if(standalone||webview){d.style.setProperty('--sat',(/iPhone|iPad|iPod/i.test(ua
  #hero .por .hlo{width:96%;top:30%}
 }
 </style>
+<style id="clicksafe">
+/* the envelope wrapper only exists so the letter card can slide up out of it.
+   It must never catch clicks: it reaches 1800px above the letter section and was
+   sitting on top of the contact cards (all of them on phones, the email card on desktop). */
+#letter .epk{pointer-events:none!important}
+#letter .epk .lt{pointer-events:none!important}
+</style>
 </body></html>
