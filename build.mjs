@@ -62,7 +62,7 @@ function cardsView(c) {
     const x = meta('p', k);
     return {
       card: '<div class="wc wcp" data-kind="p" data-k="' + k + '" tabindex="0" role="button" aria-label="' + esc(p.sub) +
-        '"><img class="wcc" src="' + esc(x.thumb || (p.imgs && p.imgs[0]) || '') + '" alt="" loading="lazy" decoding="async"><span class="wcs"></span>' +
+        '"><img class="wcc" src="' + esc(x.thumb || (p.imgs && p.imgs[0]) || '') + '" alt="' + esc((x.card1 || p.sub || '') + ' — ' + (({ 'Social media design': 'تصميم سوشيال ميديا', 'Print design': 'تصميم برنت' })[x.cardCat] || x.cardCat || 'تصميم') + ' | أحمد عوض') + '" loading="lazy" decoding="async"><span class="wcs"></span>' +
         '<span class="pc1">' + esc(x.card1 || p.sub) + '</span><span class="pc2">' + esc(p.en || '') + '</span>' +
         '<span class="pc3">' + esc(x.cardCat || 'Social media design') + '</span></div>',
     };
