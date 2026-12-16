@@ -33,6 +33,13 @@ const NAV = (active) => `<nav id="nav">
 
 const FOOTER = `<footer><div class="jk">JOKER</div><div class="nm"><b>أحمد عوض</b> · مصمم · كاتب · صانع فيديو بالذكاء الاصطناعي</div><div class="en">DESIGN · WRITING · AI VIDEO</div><div class="cp">© 2026 أحمد عوض — كل الحقوق محفوظة</div></footer>`;
 
+const PWA_VARIANT = 'card'; // 'card' = install card above the footer (the approved variant)
+const PWA_ICON = `<button class="ninst" id="pwaNav" type="button" hidden aria-label="أضف الموقع للشاشة الرئيسية" title="أضف الموقع للشاشة الرئيسية"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M12 7.5v6"/><path d="M9.4 11l2.6 2.6L14.6 11"/></svg></button>`;
+const PWA_BAR = `<section class="pinst" id="pwaBar" hidden><div class="pi"><b>أضف الموقع للشاشة الرئيسية</b><span>يفتح زي أي تطبيق، من غير شريط المتصفح.</span></div><button class="pib" id="pwaBarBtn" type="button">إضافة</button></section>`;
+const PWA_CARD = `<div class="pwa-cta pwa-card" id="pwaCard" hidden><div class="pw"><div class="ph"><span class="pi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M12 7.5v6"/><path d="M9.4 11l2.6 2.6L14.6 11"/></svg></span><b>ثبّت الموقع</b></div><span class="pt">افتحه من شاشتك زي أي تطبيق، من غير متصفح.</span><button class="pb" type="button">ثبّت</button></div></div>`;
+const PWA_SHEET = `<div id="pwaSheet" hidden><div class="psb" role="dialog" aria-modal="true" aria-labelledby="psbt"><h4 id="psbt">أضف الموقع للشاشة الرئيسية</h4><ol><li>اضغط زر المشاركة في سفاري (المربع اللي فيه سهم لفوق).</li><li>انزل في القائمة واختار «إضافة إلى الشاشة الرئيسية».</li><li>اضغط «إضافة» في أعلى الشاشة.</li></ol><button class="psx" type="button">تمام</button></div></div>`;
+const PWA_JS = `<script>(function(){if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{scope:"/",updateViaCache:"none"}).catch(function(){})})}var card=document.getElementById("pwaCard"),sheet=document.getElementById("pwaSheet"),deferred=null;if(!card)return;var btn=card.querySelector(".pb");function hide(){card.hidden=true}function show(){card.hidden=false}var standalone=(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true);if(standalone){hide();return}var ua=navigator.userAgent||"";var isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;show()});addEventListener("appinstalled",function(){deferred=null;hide()});if(isIOS)show();function go(e){e.preventDefault();e.stopPropagation();if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;hide()}).catch(function(){deferred=null;hide()});return}if(sheet)sheet.hidden=false}if(btn)btn.addEventListener("click",go);if(sheet){var c=sheet.querySelector(".psx");if(c)c.addEventListener("click",function(){sheet.hidden=true});sheet.addEventListener("click",function(e){if(e.target===sheet)sheet.hidden=true})}})();</script>`;
+
 function head({ title, desc, url, image, imageAlt, keywords, jsonld, type = 'article' }) {
   return `<!doctype html>
 <html lang="ar" dir="rtl">
@@ -66,6 +73,7 @@ function head({ title, desc, url, image, imageAlt, keywords, jsonld, type = 'art
 <meta name="twitter:image:alt" content="${esc(imageAlt)}">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/c.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/blog/blog.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=${GTM}"></script>
@@ -161,7 +169,10 @@ ${body}
   </article>
 </div>
 </main>
+${PWA_CARD}
 ${FOOTER}
+${PWA_SHEET}
+${PWA_JS}
 </body>
 </html>
 `;
@@ -211,7 +222,10 @@ ${cards}
   </section>
 </div>
 </main>
+${PWA_CARD}
 ${FOOTER}
+${PWA_SHEET}
+${PWA_JS}
 </body>
 </html>
 `;

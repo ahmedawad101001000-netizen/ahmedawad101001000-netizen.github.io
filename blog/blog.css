@@ -71,13 +71,13 @@ nav#nav a.nbrand:hover{background:none}
 nav#nav a.nbrand img{display:block;height:38px;width:auto}
 @media(max-width:760px){
   nav#nav{top:calc(10px + env(safe-area-inset-top,0px));padding:6px 7px;gap:0}
-  nav#nav a{padding:8px 7px;font-size:12.5px}
+  nav#nav a{padding:8px 5px;font-size:12.5px}
   nav#nav a.cta{padding:9px 16px}
   nav#nav a.nbrand{padding-left:9px}
   nav#nav a.nbrand img{height:30px}
 }
 @media(max-width:380px){
-  nav#nav a{padding:8px 6px;font-size:12px}
+  nav#nav a{padding:8px 4px;font-size:12px}
   nav#nav a.cta{padding:9px 13px}
   nav#nav a.nbrand{padding-left:6px}
   nav#nav a.nbrand img{height:26px}
@@ -250,3 +250,33 @@ footer .en{font-size:11px;letter-spacing:.24em;color:rgba(242,232,213,.5)}
 footer .cp{font-size:12px;color:rgba(242,232,213,.45)}
 body{display:flex;flex-direction:column;min-height:100vh}
 main{flex:1}
+
+/* ---------- PWA: compact icon in the nav (white on blue) ---------- */
+nav#nav button.ninst{display:inline-flex;align-items:center;justify-content:center;padding:11px 14px;border-radius:999px;border:0;cursor:pointer;line-height:0;
+  background:linear-gradient(135deg,#2F5BDB,#1E3AA4);color:#fff;
+  box-shadow:0 0 22px rgba(47,91,219,.35),inset 0 0 0 1px rgba(255,255,255,.18);transition:background .3s,transform .3s}
+nav#nav button.ninst:hover{background:linear-gradient(135deg,#3b6cf0,#2447c0);transform:translateY(-1px)}
+nav#nav button.ninst[hidden]{display:none!important}
+@media(max-width:760px){nav#nav button.ninst{padding:9px 9px}}
+#pwaSheet{position:fixed;inset:0;z-index:220;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:rgba(3,6,18,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);direction:rtl}
+#pwaSheet[hidden]{display:none!important}
+#pwaSheet .psb{width:100%;max-width:430px;background:#0e1830;border:1px solid rgba(228,171,45,.42);border-radius:20px;padding:20px 18px 16px;box-shadow:0 24px 60px rgba(0,0,0,.65)}
+#pwaSheet h4{margin:0 0 10px;font-family:'C','S',sans-serif;font-size:17px;color:#F2E8D5}
+#pwaSheet ol{margin:0 0 14px;padding-inline-start:20px;color:#cfd8ef;font-size:14px;line-height:1.9}
+#pwaSheet li{margin-bottom:4px}
+#pwaSheet .psx{width:100%;padding:12px;border-radius:14px;border:0;cursor:pointer;background:linear-gradient(135deg,#F2BA3A,#C98F20);color:#12224f;font-weight:800;font-size:15px;font-family:'C','S',sans-serif}
+
+/* ---- install card above the footer (approved variant) ---- */
+.pwa-cta{position:relative;z-index:2;padding:6px var(--pad) 26px;background:var(--bg)}
+.pwa-cta[hidden]{display:none!important}
+.pwa-cta .pw{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:14px;border:1px solid rgba(228,171,45,.26);border-radius:16px;background:linear-gradient(135deg,#0b1428,#070d26);padding:14px 18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pwa-cta .pi{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#2F5BDB,#1E3AA4);color:#fff;line-height:0;box-shadow:0 0 18px rgba(47,91,219,.35),inset 0 0 0 1px rgba(255,255,255,.18)}
+.pwa-cta .pt{flex:0 1 auto;font-weight:700;font-size:15px;color:#fff;line-height:1.45}
+.pwa-cta .pb{flex:0 0 auto;border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:14px;color:#fff;padding:10px 24px;border-radius:999px;background:linear-gradient(135deg,#2F5BDB,#1E3AA4);box-shadow:0 0 22px rgba(47,91,219,.35),inset 0 0 0 1px rgba(255,255,255,.18);transition:background .3s,transform .3s}
+.pwa-cta .pb:hover{background:linear-gradient(135deg,#3b6cf0,#2447c0);transform:translateY(-1px)}
+.pwa-cta.pwa-card{display:flex;justify-content:flex-start}
+.pwa-cta.pwa-card .pw{max-width:370px;margin:0;flex-direction:column;align-items:flex-start;gap:12px;padding:18px 18px 20px}
+.pwa-cta.pwa-card .ph{display:flex;align-items:center;gap:11px}
+.pwa-cta.pwa-card .ph b{font-size:16px;color:#fff}
+.pwa-cta.pwa-card .pt{flex:0 0 auto;font-weight:500;font-size:13.5px;color:#9aa4c2;line-height:1.55}
+@media(max-width:520px){.pwa-cta{padding:4px 16px 22px}.pwa-cta .pw{gap:11px;padding:12px 14px}.pwa-cta .pt{font-size:14px}.pwa-cta .pb{padding:9px 18px;font-size:13.5px}.pwa-cta.pwa-card .pw{max-width:none;width:100%}}
