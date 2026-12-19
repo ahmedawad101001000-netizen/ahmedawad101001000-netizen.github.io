@@ -280,3 +280,34 @@ nav#nav button.ninst[hidden]{display:none!important}
 .pwa-cta.pwa-card .ph b{font-size:16px;color:#fff}
 .pwa-cta.pwa-card .pt{flex:0 0 auto;font-weight:500;font-size:13.5px;color:#9aa4c2;line-height:1.55}
 @media(max-width:520px){.pwa-cta{padding:4px 16px 22px}.pwa-cta .pw{gap:11px;padding:12px 14px}.pwa-cta .pt{font-size:14px}.pwa-cta .pb{padding:9px 18px;font-size:13.5px}.pwa-cta.pwa-card .pw{max-width:none;width:100%}}
+
+/* --- direct answer + sources (SEO/AI answer boxes) --- */
+.answer{max-width:780px;margin:0 0 30px;padding:22px 24px;border:1px solid rgba(201,162,39,.45);
+  border-inline-start:4px solid var(--g);border-radius:16px;background:rgba(9,20,44,.35)}
+.answer .alab{display:inline-block;font-size:12.5px;letter-spacing:.14em;color:var(--g2);margin-bottom:10px;font-weight:700}
+.answer p{margin:0;font-size:clamp(15px,1.6vw,18px);line-height:1.95;color:var(--cream);text-align:right}
+.sources{max-width:780px;margin:44px 0 0;padding-top:24px;border-top:1px solid var(--line)}
+.sources h2{font-family:'C';font-weight:700;font-size:clamp(17px,1.8vw,20px);color:var(--cream);margin:0 0 14px}
+.sources ol{margin:0;padding-inline-start:22px;display:grid;gap:10px;direction:ltr}
+.sources li{font-size:14px;line-height:1.8;color:rgba(242,232,213,.8);text-align:left}
+.sources a{color:var(--g2);text-decoration:none;border-bottom:1px solid rgba(255,230,166,.35)}
+.sources a:hover{color:var(--cream)}
+
+/* --- article CTA (whatsapp) --- */
+.postcta{max-width:780px;margin:36px 0 0;padding:24px 24px 26px;border-radius:18px;
+  border:1px solid rgba(201,162,39,.45);background:rgba(9,20,44,.45)}
+.postcta p{margin:0;font-size:clamp(15px,1.6vw,18px);line-height:2.1;color:var(--cream);text-align:right}
+.postcta a.wa{display:inline-block;margin:0 4px;padding:6px 16px;border-radius:999px;background:var(--g);
+  color:#0d1b33;font-weight:700;text-decoration:none;white-space:nowrap;line-height:1.6}
+.postcta a.wa:hover{background:var(--g2)}
+.postcta p+p{margin-top:14px}
+.postcta p.siteline{font-size:14.5px;color:rgba(242,232,213,.66);line-height:1.9}
+.postcta p.siteline a{color:var(--g2);text-decoration:none;border-bottom:1px solid rgba(255,230,166,.35);direction:ltr;unicode-bidi:isolate;display:inline-block}
+.postcta p.siteline a:hover{color:var(--cream)}
+
+/* --- nav breathing room + crumbs clearance at desktop widths --- */
+@media(min-width:761px){
+  nav#nav{padding:8px 16px;gap:12px}
+  nav#nav a.nbrand{padding-left:20px}
+  .crumbs{padding-top:120px}
+}

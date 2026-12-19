@@ -37,6 +37,65 @@
         "q": "هل الذكاء الاصطناعي يغني عن المصمم والمخرج الإبداعي؟",
         "a": "لا. جودة النتائج تعتمد بدرجة كبيرة على الرؤية الإبداعية وفهم التسويق والإخراج الفني والقدرة على معالجة التفاصيل."
       }
+    ],
+    "answer": "فيديو الذكاء الاصطناعي يستاهل فلوسه لما تكون الفكرة نفسها هي السبب في إن الإعلان شغّال، ومش ممكن تتنفّذ بالتصوير بنفس التكلفة أو الوقت. ويضر البراند لما يتحوّل لبديل عن الفكرة، فيطلع فيديو شكله حلو ومفيش وراه رسالة، أو لما يبان مصطنع في حاجة العميل بيعتمد فيها على الثقة زي الأدوية والأكل. القاعدة العملية: احكم على الفيديو بوصوله للهدف، مش بالأداة اللي اتعمل بيها.",
+    "sources": [
+      {
+        "label": "Google Search Central — Google Search's guidance about AI-generated content (8 فبراير 2023)",
+        "url": "https://developers.google.com/search/blog/2023/02/google-search-and-ai-content"
+      },
+      {
+        "label": "Google Search Central — Spam policies for Google web search",
+        "url": "https://developers.google.com/search/docs/essentials/spam-policies"
+      },
+      {
+        "label": "Adobe — Generative AI User Guidelines",
+        "url": "https://www.adobe.com/legal/licenses-terms/adobe-gen-ai-user-guidelines.html"
+      }
     ]
+  },
+  {
+    "slug": "scroll-design",
+    "h1": "التصميم اللي بيوقف السكرول: ٦ قواعد بصرية بتفرق في الفيد",
+    "section": "تصميم سوشيال ميديا",
+    "kicker": "تصميم",
+    "dek": "",
+    "desc": "التصميم اللي بيوقف السكرول مش بالضرورة يكون أكثر تصميم متعوب عليه، لكنه التصميم اللي عنده رسالة واضحة.",
+    "dateISO": "2026-12-19",
+    "dateLabel": "19 ديسمبر 2026",
+    "cover": "/blog/img/scroll-design-visual-rules.webp",
+    "coverAlt": "مكتب تصميم: شاشة كبيرة عليها تصميم بأشكال هندسية بالأزرق والأحمر، وحواليها مطبوعات وكتب ولوحة ألوان",
+    "coverTitle": "التصميم اللي بيوقف السكرول",
+    "keywords": [
+      "التصميم اللي بيوقف السكرول",
+      "تصميم سوشيال ميديا",
+      "التسلسل البصري",
+      "Visual Hierarchy",
+      "Focal Point",
+      "تصميم فيد انستجرام",
+      "أحمد عوض"
+    ],
+    "faq": [],
+    "answer": "التصميم اللي بيوقف السكرول مش بالضرورة يكون أكثر تصميم متعوب عليه، لكنه التصميم اللي عنده رسالة واضحة.\n\nفيه عنصر يجذب انتباهك، وترتيب بصري يخليك تكمل، وفكرة بتوصل لك من غير مجهود.\n\nوالفرق مش دايمًا في كثرة التفاصيل، لكن في القرارات التصميمية اللي وراها.",
+    "sources": [
+      {
+        "label": "Nielsen Norman Group — Visual Hierarchy in UX: Definition",
+        "url": "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/"
+      },
+      {
+        "label": "Nielsen Norman Group — F-Shaped Pattern of Reading on the Web: Misunderstood, But Still Relevant",
+        "url": "https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/"
+      },
+      {
+        "label": "Nielsen Norman Group — Scrolling and Attention",
+        "url": "https://www.nngroup.com/articles/scrolling-and-attention/"
+      },
+      {
+        "label": "W3C — How to Meet WCAG (Quick Reference)",
+        "url": "https://www.w3.org/WAI/WCAG22/quickref/"
+      }
+    ],
+    "ctaHtml": "<div class=\"postcta\"><p>لو عندك براند ومحتاج تصميمات مش بس تلفت النظر، لكن تسيب أثر وتوصل رسالتك بشكل أقوى، خلّينا نتكلم عن اللي ممكن نعمله سوا.</p><p>تواصل معايا على واتساب: <a class=\"wa\" href=\"https://wa.me/201003032534\" target=\"_blank\" rel=\"noopener\">01003032534</a></p><p class=\"siteline\">لينك الموقع <a href=\"https://ahmedawad.art\">https://ahmedawad.art</a></p></div>",
+    "card": "التصميم اللي بيوقف السكرول مش بالضرورة يكون أكثر تصميم متعوب عليه، لكنه التصميم اللي عنده رسالة واضحة."
   }
 ]

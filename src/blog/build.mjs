@@ -108,6 +108,7 @@ for (const a of articles) {
     author: { '@type': 'Person', name: 'أحمد عوض', alternateName: 'JOKER', url: SITE + '/', jobTitle: 'مصمم وكاتب وصانع فيديو بالذكاء الاصطناعي' },
     publisher: { '@type': 'Organization', name: 'أحمد عوض · JOKER', url: SITE + '/' },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    ...(a.sources && a.sources.length ? { citation: a.sources.map((x) => x.url) } : {}),
   };
   const crumbs = {
     '@context': 'https://schema.org',
@@ -144,10 +145,10 @@ for (const a of articles) {
     <div>
       <span class="eyebrow">${esc(a.kicker)}</span>
       <h1>${esc(a.h1)}</h1>
-      <p class="dek">${esc(a.dek)}</p>
+      ${a.dek ? `<p class="dek">${esc(a.dek)}</p>` : ''}
       <div class="meta">
         <span>بقلم <b>أحمد عوض</b></span>
-        <span>${esc(a.dateLabel)}</span>
+        <span><time datetime="${a.dateISO}">${esc(a.dateLabel)}</time></span>
         <span>قراءة ${mins} دقائق</span>
       </div>
     </div>
@@ -157,10 +158,11 @@ for (const a of articles) {
   </header>
 
   <article class="article">
-    <div class="prose">
+${a.answer ? `    <div class="answer"><span class="alab">الإجابة المختصرة</span>${a.answer.split(/\n{2,}/).map((x) => `<p>${esc(x)}</p>`).join('')}</div>\n` : ''}    <div class="prose">
 ${body}
     </div>
-
+${(a.sources && a.sources.length) ? `    <section class="sources"><h2>المصادر</h2><ol>${a.sources.map((x) => `<li><a href="${x.url}" target="_blank" rel="noopener">${esc(x.label)}</a></li>`).join('')}</ol></section>\n` : ''}
+${a.ctaHtml ? `    ${a.ctaHtml}\n` : ''}
     <div class="author">
       <img src="/logo-nav.png" alt="أحمد عوض" width="56" height="56">
       <div class="who"><b>أحمد عوض (JOKER)</b><span>مصمم · كاتب · صانع فيديو بالذكاء الاصطناعي</span></div>
@@ -187,7 +189,7 @@ const cards = articles.map((a) => `    <a class="pcard" href="/blog/${a.slug}/">
       <span class="body">
         <span class="kicker">${esc(a.kicker)}</span>
         <h2>${esc(a.h1)}</h2>
-        <p>${esc(a.dek)}</p>
+        <p>${esc(a.card || a.dek || a.desc || '')}</p>
         <span class="more">اقرأ المقال ←</span>
       </span>
     </a>`).join('\n');
