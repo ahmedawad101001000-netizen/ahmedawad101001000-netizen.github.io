@@ -133,7 +133,7 @@ for (const a of articles) {
   }
 
   const html = `${head({
-    title: `${a.h1} | أحمد عوض`,
+    title: a.title || `${a.h1} | أحمد عوض`,
     desc: a.desc,
     url, image, imageAlt: a.coverAlt, keywords: a.keywords.join(', '), jsonld,
   })}

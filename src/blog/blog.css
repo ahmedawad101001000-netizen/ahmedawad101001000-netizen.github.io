@@ -311,3 +311,28 @@ nav#nav button.ninst[hidden]{display:none!important}
   nav#nav a.nbrand{padding-left:20px}
   .crumbs{padding-top:120px}
 }
+
+/* quoted lines / example headlines */
+.prose p.q{
+  margin:0 0 22px;padding:14px 20px;border-radius:14px;
+  border:1px solid rgba(201,162,39,.3);
+  background:linear-gradient(180deg,rgba(201,162,39,.1),rgba(201,162,39,.03));
+  color:#fff;font-weight:700;line-height:1.9;
+}
+/* stacked comparison rows on phones (opt-in via .stack) */
+@media(max-width:640px){
+  table.cmp.stack{min-width:0;display:block;font-size:15px}
+  table.cmp.stack thead{display:none}
+  table.cmp.stack tbody{display:block}
+  table.cmp.stack tbody tr{display:block;padding:10px 0;border-bottom:1px solid rgba(242,232,213,.12)}
+  table.cmp.stack tbody tr:last-child{border-bottom:0}
+  table.cmp.stack tbody th,table.cmp.stack tbody td{display:block;border:0;padding:3px 16px;white-space:normal}
+  table.cmp.stack tbody th{background:none;color:var(--g2);font-size:15px;font-weight:800;padding-top:6px}
+  table.cmp.stack tbody td{padding-inline-start:28px}
+  table.cmp.stack tbody td:nth-of-type(1)::before{content:"Content Writing: ";font-weight:700;color:rgba(242,232,213,.62)}
+  table.cmp.stack tbody td:nth-of-type(2)::before{content:"Copywriting: ";font-weight:700;color:rgba(242,232,213,.62)}
+}
+
+/* inline links inside article body */
+.prose a{color:var(--g2);text-decoration:none;border-bottom:1px solid rgba(255,230,166,.45);transition:color .18s,border-color .18s}
+.prose a:hover{color:#fff;border-bottom-color:var(--g2)}
