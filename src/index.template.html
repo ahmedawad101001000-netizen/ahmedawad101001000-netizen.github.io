@@ -166,7 +166,7 @@ html{scrollbar-color:rgba(228,171,45,.4) #071426}
 *::-webkit-scrollbar-thumb{background:rgba(228,171,45,.34);border-radius:8px}
 *::-webkit-scrollbar-thumb:hover{background:rgba(228,171,45,.55)}
 *::-webkit-scrollbar-corner{background:#071426}
-</style>
+.wnew{position:absolute;top:8px;left:8px;z-index:4;font-family:'C',inherit;font-weight:800;font-size:9.5px;line-height:1;padding:4px 7px 5px;border-radius:999px;background:linear-gradient(180deg,#f3c45a,#E4AB2D);color:#12131a;letter-spacing:.02em;box-shadow:0 4px 14px rgba(228,171,45,.45)}.csnew[hidden]{display:none}.csnew{display:inline-block;font-family:'C',inherit;font-weight:800;font-size:11px;line-height:1;padding:4px 9px 5px;border-radius:999px;background:linear-gradient(180deg,#f3c45a,#E4AB2D);color:#12131a;margin-top:6px}#csmedia iframe{width:100%;max-width:100%;max-height:76vh;max-height:76dvh;aspect-ratio:16/9;border:0;border-radius:14px;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.7);display:none}#csmedia iframe.on{display:block}@media(max-width:980px){#csmedia iframe{max-height:40vh;max-height:40dvh}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://ahmedawad.art/#service","name":"أحمد عوض · JOKER","alternateName":"JOKER","url":"https://ahmedawad.art/","image":"https://ahmedawad.art/og-hero-1200x630.jpg","logo":"https://ahmedawad.art/icon-512.png","email":"ahmedawad101001000@gmail.com","telephone":"+201003032534","founder":{"@type":"Person","name":"أحمد عوض","alternateName":"JOKER"},"areaServed":[{"@type":"Country","name":"Egypt"},{"@type":"Country","name":"Saudi Arabia"},{"@type":"Country","name":"United Arab Emirates"},{"@type":"Country","name":"Libya"},{"@type":"Country","name":"Bahrain"}],"availableLanguage":["ar","en"],"serviceType":["تصميم جرافيك","تصميم سوشيال ميديا","هوية بصرية","كتابة إعلانية","فيديو بالذكاء الاصطناعي"],"sameAs":["https://www.facebook.com/share/1KpUM2HUYm/","https://www.instagram.com/eljoker_media","https://www.tiktok.com/@eljokermedia09","https://www.linkedin.com/in/ahmed-awad-1a716124b","https://www.behance.net/ahmedawad147"]},{"@type":"WebSite","@id":"https://ahmedawad.art/#website","url":"https://ahmedawad.art/","name":"أحمد عوض · JOKER","inLanguage":"ar","publisher":{"@type":"Person","name":"أحمد عوض"},"about":{"@id":"https://ahmedawad.art/#service"}}]}</script>
 </head>
 <body>
@@ -737,14 +737,14 @@ scrollTo({top:Math.max(0,t.getBoundingClientRect().top+scrollY-10),behavior:$beh
   <button class="csx" id="csx" aria-label="قفل">×</button>
   <div class="csmedia" id="csmedia">
    <img id="csimg" alt="">
-   <video id="csvid" controls playsinline preload="none"></video>
+   <video id="csvid" controls playsinline preload="none"></video><iframe id="csframe" title="فيديو المشروع" allowfullscreen loading="lazy"></iframe>
    <button class="csa csprev" id="csprev" aria-label="السابق">‹</button>
    <button class="csa csnext" id="csnext" aria-label="التالي">›</button>
    <span class="cscnt" id="cscnt"></span>
    <span class="cszoom" id="cszoom">تكبير / تصغير</span>
   </div>
   <div class="csinfo">
-   <div class="cstop"><span class="suit big" id="cssuit"></span><div><div class="cscat" id="cscat"></div><div class="csproj" id="csproj"></div></div></div>
+   <div class="cstop"><span class="suit big" id="cssuit"></span><div><div class="cscat" id="cscat"></div><div class="csproj" id="csproj"></div><span class="csnew" id="csnew" hidden>جديد</span></div></div>
    <div class="csnum" id="csnum">01</div>
    <dl class="csmeta" id="csmeta">
     <div><dt>القسم</dt><dd id="cstype"></dd></div>
@@ -775,6 +775,7 @@ const SUIT={'p':'<svg viewBox="0 0 24 24" width="100%" height="100%" fill="curre
 'v':'<svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor"><path d="M12 2.4 21.4 12 12 21.6 2.6 12z"/></svg>'};
 let cur=null, gi=0;
 function stopVid(){try{vid.pause()}catch(e){} vid.removeAttribute('src'); vid.style.display='none';}
+var frame=document.getElementById('csframe');function stopFrame(){if(frame){frame.classList.remove('on');frame.removeAttribute('src');}}function galLen(){var p=DATA.p[cur.k];return (p.items&&p.items.length)?p.items.length:p.imgs.length;}
 function mediaMode(m){
 img.style.display = m==='img'?'block':'none';
 vid.style.display = m==='vid'?'block':'none';
@@ -784,16 +785,32 @@ zoom.style.display = m==='img'?'block':'none';
 }
 function paintGal(){
 const p=DATA.p[cur.k];
-img.src=p.imgs[gi]; img.alt=p.sub;
+const list=(p.items&&p.items.length)?p.items:p.imgs.map(function(s){return {t:'i',s:s}});
+const it=list[gi]||{t:'i',s:p.imgs[0]};
+if(it.t==='v'){
+if(img.getAttribute('srcset'))img.removeAttribute('srcset');
+img.style.display='none'; vid.style.display='none';
+frame.classList.add('on');
+if(frame.getAttribute('src')!==it.u)frame.src=it.u;
+prev.style.display=next.style.display='grid';
+cnt.style.display='block'; zoom.style.display='none';
+}else{
+frame.classList.remove('on'); frame.removeAttribute('src');
+img.style.display='block'; vid.style.display='none';
+img.src=it.s; img.alt=p.sub;
 img.sizes='(max-width:980px) 92vw, 620px';
-img.srcset=p.imgs[gi].replace(/\.webp$/,'-480.webp')+' 480w, '+p.imgs[gi]+' '+((window.__IW&&__IW[p.imgs[gi]])?__IW[p.imgs[gi]][0]:700)+'w';
+img.srcset=it.s.replace(/\.webp$/,'-480.webp')+' 480w, '+it.s+' '+((window.__IW&&__IW[it.s])?__IW[it.s][0]:700)+'w';
 img.loading='lazy'; img.decoding='async'; img.draggable=false; img.removeAttribute('download');
-if(window.__IW&&__IW[p.imgs[gi]]){img.width=__IW[p.imgs[gi]][0];img.height=__IW[p.imgs[gi]][1];}
-cnt.textContent=(gi+1)+' / '+p.imgs.length;
+if(window.__IW&&__IW[it.s]){img.width=__IW[it.s][0];img.height=__IW[it.s][1];}
+prev.style.display=next.style.display='grid';
+cnt.style.display='block'; zoom.style.display='block';
+}
+cnt.textContent=(gi+1)+' / '+list.length;
 }
 function open(kind,k){
 cur={kind:kind,k:k}; gi=0;
 const d=DATA[kind][k];
+var _nb=document.getElementById('csnew'); if(_nb){_nb.hidden=!d.nw;}
 panel.classList.toggle('rd', kind==='w');
 $('#cssuit').innerHTML=SUIT[kind];
 $('#csnum').textContent=String(k+1).padStart(2,'0');
@@ -828,7 +845,7 @@ $('.csinfo').scrollTop=0;
 }
 function close(){
 cs.classList.remove('on'); cs.setAttribute('aria-hidden','true');
-document.body.style.overflow=''; stopVid(); cur=null;
+document.body.style.overflow=''; stopVid(); stopFrame(); cur=null;
 }
 function step(d){
 if(!cur)return; const list=DATA[cur.kind];
@@ -842,8 +859,8 @@ c.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.
 $('#csx').onclick=close;
 $('#csprev').onclick=function(){step(-1)};
 $('#csnexti').onclick=function(){step(1)};
-prev.onclick=function(ev){ev.stopPropagation();const n=DATA.p[cur.k].imgs.length;gi=(gi-1+n)%n;paintGal()};
-next.onclick=function(ev){ev.stopPropagation();const n=DATA.p[cur.k].imgs.length;gi=(gi+1)%n;paintGal()};
+prev.onclick=function(ev){ev.stopPropagation();const n=galLen();gi=(gi-1+n)%n;paintGal()};
+next.onclick=function(ev){ev.stopPropagation();const n=galLen();gi=(gi+1)%n;paintGal()};
 img.addEventListener('click',function(){media.classList.toggle('zoom')});
 cs.addEventListener('click',function(ev){if(ev.target===cs)close()});
 addEventListener('keydown',function(ev){
