@@ -518,6 +518,106 @@
      "des/p10.webp",
      "des/p11.webp"
     ]
+   },
+   {
+    "key": "oxibrite",
+    "en": "OXI BRITE",
+    "cat": "حملة إعلانية",
+    "title": "OXI Brite — A Whole New World of Clean",
+    "sub": "أوكسي برايت — حملة إعلانية، عالم تاني للنضافة",
+    "desc": "حملة إعلانية لعلامة OXI Brite تحوّل الغسيل اليومي إلى عالم خيالي من النضافة، عبر بيئات سريالية ومنتجات بحجم يتجاوز الواقع وشخصيات مصغّرة وتايبوغرافي عربي جسور. تضم الحملة أربع كي فيجوالز رئيسية، وإعلانات طرق، وتصورات للبيع بالتجزئة، وموشن للمنتج، جميعها تحت فكرة واحدة: عالم تاني للنضافة.",
+    "behance": "https://www.behance.net/gallery/260744099/OXI-Brite-A-Whole-New-World-of-Clean-",
+    "nw": 1,
+    "imgs": [
+     "des/ox01.webp",
+     "des/ox02.webp",
+     "des/ox03.webp",
+     "des/ox04.webp",
+     "des/ox05.webp",
+     "des/ox06.webp",
+     "des/ox07.webp",
+     "des/ox08.webp",
+     "des/ox09.webp",
+     "des/ox10.webp",
+     "des/ox11.webp",
+     "des/ox12.webp",
+     "des/ox13.webp",
+     "des/ox14.webp"
+    ],
+    "items": [
+     {
+      "t": "i",
+      "s": "des/ox01.webp"
+     },
+     {
+      "t": "i",
+      "s": "des/ox02.webp"
+     },
+     {
+      "t": "i",
+      "s": "des/ox03.webp"
+     },
+     {
+      "t": "i",
+      "s": "des/ox04.webp"
+     },
+     {
+      "t": "i",
+      "s": "des/ox05.webp"
+     },
+     {
+      "t": "i",
+      "s": "des/ox06.webp"
+     },
+     {
+      "t": "i",
+      "s": "des/ox07.webp"
+     },
+     {
+      "t": "i",
+      "s": "des/ox08.webp"
+     },
+     {
+      "t": "i",
+      "s": "des/ox09.webp"
+     },
+     {
+      "t": "i",
+      "s": "des/ox10.webp"
+     },
+     {
+      "t": "i",
+      "s": "des/ox11.webp"
+     },
+     {
+      "t": "i",
+      "s": "des/ox12.webp"
+     },
+     {
+      "t": "i",
+      "s": "des/ox13.webp"
+     },
+     {
+      "t": "v",
+      "u": "https://www-ccv.adobe.io/v1/player/ccv/7sBJWTYqqU8/embed?api_key=behance1&bgcolor=%23191919"
+     },
+     {
+      "t": "v",
+      "u": "https://www-ccv.adobe.io/v1/player/ccv/DG29jDUighB/embed?api_key=behance1&bgcolor=%23191919"
+     },
+     {
+      "t": "v",
+      "u": "https://www-ccv.adobe.io/v1/player/ccv/I5CHk2C4ZZp/embed?api_key=behance1&bgcolor=%23191919"
+     },
+     {
+      "t": "v",
+      "u": "https://www-ccv.adobe.io/v1/player/ccv/H2hMj_aw6iD/embed?api_key=behance1&bgcolor=%23191919"
+     },
+     {
+      "t": "i",
+      "s": "des/ox14.webp"
+     }
+    ]
    }
   ],
   "w": [
@@ -738,6 +838,12 @@
     "thumb": "des/p02-240.webp",
     "card1": "برنت زون",
     "cardCat": "Print design"
+   },
+   "8": {
+    "thumb": "des/ox04-240.webp",
+    "card1": "أوكسي برايت",
+    "cardCat": "Advertising campaign",
+    "nw": true
    }
   },
   "v": {
@@ -874,6 +980,7 @@
  },
  "order": {
   "p": [
+   8,
    0,
    1,
    2,
@@ -1225,6 +1332,62 @@
   "des/v13.webp": [
    700,
    497
+  ],
+  "des/ox01.webp": [
+   560,
+   700
+  ],
+  "des/ox02.webp": [
+   560,
+   700
+  ],
+  "des/ox03.webp": [
+   560,
+   700
+  ],
+  "des/ox04.webp": [
+   560,
+   700
+  ],
+  "des/ox05.webp": [
+   560,
+   700
+  ],
+  "des/ox06.webp": [
+   560,
+   700
+  ],
+  "des/ox07.webp": [
+   560,
+   700
+  ],
+  "des/ox08.webp": [
+   700,
+   394
+  ],
+  "des/ox09.webp": [
+   700,
+   394
+  ],
+  "des/ox10.webp": [
+   700,
+   394
+  ],
+  "des/ox11.webp": [
+   700,
+   394
+  ],
+  "des/ox12.webp": [
+   700,
+   408
+  ],
+  "des/ox13.webp": [
+   700,
+   558
+  ],
+  "des/ox14.webp": [
+   560,
+   700
   ]
  },
  "fan1": {
