@@ -3,9 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Joker Admin">
+<meta name="application-name" content="Joker Admin">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#040818">
-<title>لوحة تحكم أحمد عوض</title>
+<title>Joker Admin — لوحة أحمد عوض</title>
 <style>
 :root{--bg:#040818;--bg2:#0a1128;--card:#0e1830;--line:rgba(255,255,255,.10);--g:#E4AB2D;--g2:#F0C14E;--txt:#EDE6D2;--mut:#8d97b5;--ok:#3ecf8e;--err:#ff6b6b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -36,7 +45,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--g)}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row>*{flex:1 1 140px}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;position:sticky;top:53px;z-index:15;background:rgba(4,8,24,.97);border-bottom:1px solid var(--line)}
-.tabs button{flex:0 0 auto;background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:8px 14px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.tabs button{flex:0 0 auto;background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:8px 12px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 .tabs button.on{background:var(--g);border-color:var(--g);color:#10131f}
 .mut{color:var(--mut);font-size:13.5px}
 .hint{color:var(--mut);font-size:12.5px;margin-top:6px}
@@ -68,13 +77,26 @@ details .body{padding:0 14px 14px}
 .spin{width:18px;height:18px;border:2px solid rgba(255,255,255,.25);border-top-color:var(--g);border-radius:50%;animation:sp .8s linear infinite;display:inline-block}
 @keyframes sp{to{transform:rotate(360deg)}}
 code{background:#0a1226;padding:1px 6px;border-radius:6px;font-size:13px;direction:ltr;display:inline-block}
+
+#previewbar{display:none;background:#E4AB2D;color:#10131f;font-size:12.5px;font-weight:700;text-align:center;padding:6px 10px;position:sticky;top:0;z-index:45}
+.nrow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.nrow:last-child{border-bottom:0}
+.nrow .g{flex:1;min-width:0}
+.sw{width:46px;height:27px;border-radius:999px;border:1px solid var(--line);background:#070d20;position:relative;flex:0 0 auto;cursor:pointer;padding:0}
+.sw:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:19px;height:19px;border-radius:50%;background:var(--mut);transition:all .18s}
+.sw.on{background:rgba(228,171,45,.22);border-color:rgba(228,171,45,.6)}
+.sw.on:after{background:var(--g);inset-inline-start:22px}
+.stat{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.stat.on{color:var(--ok);border-color:rgba(62,207,142,.4);background:rgba(62,207,142,.1)}
+.stat.off{color:var(--err);border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.08)}
 </style>
 </head>
 <body>
+<div id="previewbar">نسخة معاينة — الدخول والنشر مقفولين فيها</div>
 
 <header class="top">
   <span class="dot" id="dot"></span>
-  <span class="ttl">لوحة تحكم أحمد عوض</span>
+  <span class="ttl">Joker Admin</span><span class="mut" style="font-size:11px;margin-inline-start:4px;white-space:nowrap">لوحة أحمد عوض</span>
   <span class="sp"></span>
   <button class="btn ghost small" id="logout" style="display:none">خروج</button>
 </header>
@@ -94,6 +116,7 @@ code{background:#0a1226;padding:1px 6px;border-radius:6px;font-size:13px;directi
 /* ============ state ============ */
 const BUNDLE = JSON.parse(document.getElementById('bundle').textContent);
 const LS = 'joker_panel_v1';
+const PREVIEW = false; /* preview build flips this to true; blocks every write */
 const S = { token:'', owner:'', repo:'', branch:'main', content:null, sha:null, dirty:false, tab:'texts', lastPublish:'' };
 
 const $ = (s,r)=> (r||document).querySelector(s);
@@ -133,6 +156,7 @@ async function getFile(path){
   return { text: path.endsWith('.json')||path.endsWith('.html')||path.endsWith('.mjs')||path.endsWith('.txt')||path.endsWith('.yml') ? unb64(r.content) : null, sha:r.sha };
 }
 async function putFile(path, text, message){
+  if(PREVIEW) throw new Error('دي نسخة معاينة — النشر مقفول فيها.');
   const body = { message: message||('update '+path), content: b64(text), branch: S.branch };
   try{
     try{ const cur = await gh(`/repos/${S.owner}/${S.repo}/contents/${encodeURI(path)}?ref=${S.branch}`); body.sha = cur.sha; }catch(e){ if(e.status!==404) throw e; }
@@ -140,6 +164,7 @@ async function putFile(path, text, message){
   }catch(e){ e.path = 'contents/'+path; throw e; }
 }
 async function putBytes(path, u8, message){
+  if(PREVIEW) throw new Error('دي نسخة معاينة — النشر مقفول فيها.');
   const body = { message: message||('add '+path), content: b64bytes(u8), branch: S.branch };
   try{
     try{ const cur = await gh(`/repos/${S.owner}/${S.repo}/contents/${encodeURI(path)}?ref=${S.branch}`); body.sha = cur.sha; }catch(e){ if(e.status!==404) throw e; }
@@ -235,14 +260,15 @@ function render(){
   if(!S.content){ v.innerHTML = '<div class="wrap center"><span class="spin"></span><p class="mut" style="text-align:center">بجيب بيانات الموقع…</p></div>'; return; }
   $('#logout').style.display='';
   $('#bar').style.display='flex';
-  const tabs = [['texts','النصوص'],['works','الأعمال'],['images','الصور'],['prices','الأسعار'],['publish','النشر']];
+  const tabs = [['texts','النصوص'],['works','الأعمال'],['images','الصور'],['prices','الأسعار'],['app','الإشعارات'],['publish','النشر']];
   let html = '<div class="tabs">'+tabs.map(([k,t])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}">${t}</button>`).join('')+'</div>';
-  html += '<div class="wrap">'+({texts:viewTexts,works:viewWorks,images:viewImages,prices:viewPrices,publish:viewPublish}[S.tab])()+'</div>';
+  html += '<div class="wrap">'+({texts:viewTexts,works:viewWorks,images:viewImages,prices:viewPrices,app:viewApp,publish:viewPublish}[S.tab])()+'</div>';
   v.innerHTML = html;
   $('.tabs').addEventListener('click', (e)=>{ const b=e.target.closest('button[data-tab]'); if(!b) return; S.tab=b.dataset.tab; render(); });
+  const onTab = $('.tabs button.on'); if(onTab && onTab.scrollIntoView) try{ onTab.scrollIntoView({inline:'center', block:'nearest'}); }catch(e){}
   bindCurrent();
 }
-function bindCurrent(){ bindTexts(); bindWorks(); bindImages(); bindPublish(); }
+function bindCurrent(){ bindTexts(); bindWorks(); bindImages(); bindPublish(); bindApp(); }
 function once(el,key){ if(el.dataset[key]) return false; el.dataset[key]='1'; return true; }
 
 function viewLogin(){
@@ -425,6 +451,7 @@ async function diagnose(tok){
 }
 
 async function selfInstall(verbose){
+  if(PREVIEW) return;
   const say = (t)=>{ const n=$('#selfmsg'); if(n) n.textContent = t; else if(verbose) toast(t, 5000); };
   try{
     const res = await fetch(location.href.split('#')[0], {cache:'no-store'});
@@ -763,9 +790,105 @@ function sheet(html){ const d=$('#dlg'); $('#sheet').innerHTML=html; d.classList
 function closeSheet(){ $('#dlg').classList.remove('on'); }
 function $$(s,r){ return Array.from((r||document).querySelectorAll(s)); }
 
+
+/* ---------- app: install + notifications ---------- */
+let INSTALL_EVT = null;
+let APP_HINT = '';
+window.addEventListener('beforeinstallprompt', (e)=>{ e.preventDefault(); INSTALL_EVT = e; });
+function notifyPrefs(){ try{ return JSON.parse(localStorage.getItem('joker_notify')||'{}'); }catch(e){ return {}; } }
+function setNotifyPref(k,v){ const p=notifyPrefs(); p[k]=v; try{ localStorage.setItem('joker_notify', JSON.stringify(p)); }catch(e){} }
+function b64uToU8(s){
+  const pad = '='.repeat((4 - s.length % 4) % 4);
+  const raw = atob((s + pad).replace(/-/g,'+').replace(/_/g,'/'));
+  return Uint8Array.from(raw, c=>c.charCodeAt(0));
+}
+function permBadge(){
+  const p = (typeof Notification!=='undefined') ? Notification.permission : 'unsupported';
+  if(p==='granted') return '<span class="stat on">مفعّلة</span>';
+  if(p==='denied') return '<span class="stat off">مقفولة</span>';
+  if(p==='unsupported') return '<span class="stat">مش مدعومة</span>';
+  return '<span class="stat">لسه مش مفعّلة</span>';
+}
+function viewApp(){
+  const p = notifyPrefs();
+  return `<div class="card"><h3>إشعارات على فونك</h3>
+    <p class="mut">إشعارات زي أي أب على الموبايل — بتوصل حتى لو Joker Admin مقفول.</p>
+    <div class="nrow"><div class="g"><b>حالة الإشعارات</b><div class="hint">إذن المتصفح على الجهاز ده</div></div>${permBadge()}</div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="nenable">فعّل الإشعارات</button></div>
+    <div class="hint" id="nhint">${esc(APP_HINT)}</div>
+  </div>
+  <div class="card"><h3>إيه اللي يوصلك</h3>
+    <div class="nrow"><div class="g"><b>بريف جديد من الموقع</b><div class="hint">لما حد يبعت فورم البريف</div></div><button class="sw ${p.brief!==false?'on':''}" data-tog="brief" aria-label="بريف جديد"></button></div>
+    <div class="nrow"><div class="g"><b>زيارة جديدة للموقع</b><div class="hint">لما حد يفتح ahmedawad.art</div></div><button class="sw ${p.visit!==false?'on':''}" data-tog="visit" aria-label="زيارة جديدة"></button></div>
+    <p class="hint">التنبيهات دي بتوصل لما خدمة الإرسال تكون متظبطة.</p>
+  </div>
+  <div class="card"><h3>جرّبها</h3>
+    <p class="mut">زرار بيبعت إشعار حقيقي على فونك من التطبيق نفسه — عشان تشوف شكله وتتأكد إن الإذن شغال.</p>
+    <button class="btn" id="ntest">ابعت إشعار تجربة</button>
+  </div>
+  <div class="card"><h3>ثبّت Joker Admin</h3>
+    <p class="mut">أيقونة على شاشة فونك تفتح على اللوحة على طول، من غير المتصفح.</p>
+    <button class="btn" id="ninstall">ثبّت التطبيق</button>
+    <div class="hint" id="ninstallhint">لو الزرار مش ظاهر: من كروم ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</div>
+  </div>`;
+}
+function bindApp(){
+  if(!once($('#view'),'ba')) return;
+  const hint = (t)=>{ APP_HINT = t||''; const n=$('#nhint'); if(n) n.textContent = APP_HINT; };
+  $('#view').addEventListener('click', async (e)=>{
+    const tog = e.target.closest('[data-tog]');
+    if(tog){ const on = !tog.classList.contains('on'); tog.classList.toggle('on', on); setNotifyPref(tog.dataset.tog, on); return; }
+    if(e.target.id==='nenable'){
+      hint('');
+      if(typeof Notification==='undefined'){ hint('المتصفح ده مش بيدعم الإشعارات.'); return; }
+      const perm = await Notification.requestPermission();
+      if(perm!=='granted'){ hint('من غير إذن الإشعارات مش هتوصلك.'); render(); return; }
+      try{
+        const reg = await navigator.serviceWorker.ready;
+        if(reg && reg.pushManager){
+          const cfg = await fetch('push-config.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({}));
+          if(cfg && cfg.vapidPublicKey){
+            const existing = await reg.pushManager.getSubscription();
+            const sub = existing || await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey: b64uToU8(cfg.vapidPublicKey)});
+            try{ localStorage.setItem('joker_push_sub', JSON.stringify(sub)); }catch(err){}
+            hint('الإشعارات مفعّلة والاشتراك جاهز على الجهاز ده.');
+          } else hint('الإشعارات مفعّلة على فونك.');
+        } else hint('الإشعارات مفعّلة على فونك.');
+      }catch(err){ hint('الإشعارات مفعّلة، بس الاشتراك التلقائي محتاج خطوة كمان: '+(err.message||err)); }
+      render(); return;
+    }
+    if(e.target.id==='ntest'){
+      try{
+        const reg = await navigator.serviceWorker.ready;
+        const opts = {body:'إشعار تجربة — وصل تمام ✅', icon:'icon-192.png', badge:'icon-192.png', dir:'rtl', lang:'ar', tag:'joker-test', data:{url:'./'}};
+        if(reg && reg.showNotification){ await reg.showNotification('Joker Admin', opts); }
+        else if(typeof Notification!=='undefined' && Notification.permission==='granted'){ new Notification('Joker Admin', opts); }
+        else { hint('فعّل الإشعارات الأول.'); return; }
+        hint('اتبعت — بص على شريط الإشعارات فوق.');
+      }catch(err){ hint('مش عارف أبعت الإشعار: '+(err.message||err)); }
+      return;
+    }
+    if(e.target.id==='ninstall'){
+      if(INSTALL_EVT){ INSTALL_EVT.prompt(); const r = await INSTALL_EVT.userChoice.catch(()=>({})); INSTALL_EVT = null; $('#ninstallhint').textContent = (r && r.outcome==='accepted') ? 'اتثبت — دور على أيقونة Joker Admin على شاشتك.' : 'ممكن تثبته من قايمة كروم ⋮ ← «تثبيت التطبيق».'; }
+      else $('#ninstallhint').textContent = 'من كروم ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
+      return;
+    }
+  });
+}
+
 /* ---------- boot ---------- */
 loadCfg();
-if(S.token && S.owner && S.repo){
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js', {scope:'./'}).catch(()=>{}); });
+}
+if(PREVIEW){ const pb=document.getElementById('previewbar'); if(pb) pb.style.display='block'; }
+const QP = new URLSearchParams(location.search);
+if(PREVIEW && QP.get('demo')==='1'){
+  fetch('demo-content.json', {cache:'no-store'}).then(r=>r.json()).then((c)=>{
+    S.token='demo'; S.owner='ahmedawad101001000-netizen'; S.repo='ahmedawad101001000-netizen.github.io';
+    S.content=c; render();
+  }).catch(()=>render());
+} else if(S.token && S.owner && S.repo){
   boot().then(()=>{ render(); selfInstall(); }).catch((e)=>{ toast('مشكلة في الاتصال: '+e.message, 5000); render(); });
 } else render();
 $('#logout').onclick = ()=>{ S.token=''; S.content=null; localStorage.removeItem(LS); $('#logout').style.display='none'; $('#bar').style.display='none'; render(); };

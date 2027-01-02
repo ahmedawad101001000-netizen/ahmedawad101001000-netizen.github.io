@@ -1,0 +1,5 @@
+{
+  "vapidPublicKey": "BBaq7s7EAX7clQokGzoMlqVgeP9PnJztAX__sb55R6WG3OMrI2owHd5ceKVl80vWISyE9835Ssu91xoYqYR5-Cc",
+  "sender": null,
+  "note": "sender stays null until a push sender (free Cloudflare Worker or similar) is set up"
+}
