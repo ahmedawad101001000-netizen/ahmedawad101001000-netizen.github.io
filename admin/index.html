@@ -375,7 +375,7 @@ function bindLogin(){
         return;
       }
       const t = (S.token || $('#tok').value || '').trim();
-      const why = e.status===401 ? 'جيت هب رفض التوكن نفسه.'
+      const why = e.status===401 ? 'التوكن مرفوض — انتهت صلاحيته أو اتلغى. اعمل توكن جديد.'
         : e.status===403 ? 'التوكن مقبول، بس ناقصه صلاحية على الريبو — شوف المسار اللي تحت.'
         : e.status===404 ? 'التوكن تمام، بس مش لاقي الريبو.'
         : ('حصلت مشكلة: '+e.message);
@@ -913,7 +913,19 @@ if(PREVIEW && QP.get('demo')==='1'){
     S.content=c; render();
   }).catch(()=>render());
 } else if(S.token && S.owner && S.repo){
-  boot().then(()=>{ render(); selfInstall(); }).catch((e)=>{ toast('مشكلة في الاتصال: '+e.message, 5000); render(); });
+  boot().then(()=>{ render(); selfInstall(); }).catch((e)=>{
+    if(e && e.status===401){
+      S.token=''; S.content=null;
+      try{ localStorage.removeItem(LS); }catch(err){}
+      render();
+      const box=$('#loginerr');
+      if(box) box.innerHTML='<b>التوكن اللي محفوظ على الجهاز ده مرفوض</b> — يعني انتهت صلاحيته أو اتلغى. اعمل توكن جديد من جيت هب (زرار «إزاي أجيب التوكن» تحت) والصقه هنا.';
+      toast('التوكن مرفوض — دخّل توكن جديد', 7000);
+      return;
+    }
+    toast((e && e.status ? 'مشكلة في الاتصال بجيت هب (كود '+e.status+')' : 'مشكلة في الاتصال')+': '+(e&&e.message||''), 5000);
+    render();
+  });
 } else render();
 $('#hdrinstall').onclick = ()=> doInstall(null);
 $('#logout').onclick = ()=>{ S.token=''; S.content=null; localStorage.removeItem(LS); $('#logout').style.display='none'; $('#bar').style.display='none'; render(); };
