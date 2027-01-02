@@ -98,6 +98,7 @@ code{background:#0a1226;padding:1px 6px;border-radius:6px;font-size:13px;directi
   <span class="dot" id="dot"></span>
   <span class="ttl">Joker Admin</span><span class="mut" style="font-size:11px;margin-inline-start:4px;white-space:nowrap">لوحة أحمد عوض</span>
   <span class="sp"></span>
+  <button class="btn small" id="hdrinstall" style="display:none">تثبيت التطبيق</button>
   <button class="btn ghost small" id="logout" style="display:none">خروج</button>
 </header>
 
@@ -288,6 +289,12 @@ function viewLogin(){
       </div>
       <div id="loginerr" class="hint" style="color:var(--err)"></div>
     </div>
+    <div class="card">
+      <h3>ثبّت Joker Admin</h3>
+      <p class="mut">أيقونة على شاشة فونك تفتح على اللوحة على طول، من غير المتصفح.</p>
+      <button class="btn" id="logininstall">ثبّت التطبيق</button>
+      <div class="hint" id="logininstallhint">لو مش لاقي التثبيت: من كروم ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</div>
+    </div>
   </div>`;
 }
 const INVIS = /[\s\u00a0\u200b-\u200f\u202a-\u202e\ufeff]/g;
@@ -297,7 +304,23 @@ function cleanToken(v){
   const value = raw.replace(INVIS, '');
   return { value: value, rawLen: raw.length, removed: raw.length - value.length };
 }
+async function doInstall(hintId){
+  const n = document.getElementById(hintId);
+  const say = (t)=>{ if(n){ n.textContent = t; } else { try{ toast(t, 5000); }catch(e){} } };
+  if(INSTALL_EVT){
+    try{
+      say('بفتح نافذة التثبيت…');
+      INSTALL_EVT.prompt();
+      const r = await INSTALL_EVT.userChoice.catch(()=>({}));
+      INSTALL_EVT = null;
+      say(r && r.outcome==='accepted' ? 'اتثبت — دور على أيقونة Joker Admin على شاشتك.' : 'ممكن تثبته من قايمة كروم ⋮ ← «تثبيت التطبيق».');
+    }catch(e){ say('مش عارف أفتح نافذة التثبيت من هنا. من كروم ⋮ ← «تثبيت التطبيق».'); }
+  } else {
+    say('من كروم ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». لو مش موجودين، افتح اللينك في كروم نفسه مش من جوه تطبيق تاني، وجرّب تاني بعد ما الصفحة تتحمل.');
+  }
+}
 function bindLogin(){
+  if($('#logininstall')) $('#logininstall').onclick = ()=> doInstall('logininstallhint');
   if($('#paste')) $('#paste').onclick = async ()=>{
     try{
       const txt = await navigator.clipboard.readText();
@@ -794,7 +817,12 @@ function $$(s,r){ return Array.from((r||document).querySelectorAll(s)); }
 /* ---------- app: install + notifications ---------- */
 let INSTALL_EVT = null;
 let APP_HINT = '';
-window.addEventListener('beforeinstallprompt', (e)=>{ e.preventDefault(); INSTALL_EVT = e; });
+window.addEventListener('beforeinstallprompt', (e)=>{
+  e.preventDefault(); INSTALL_EVT = e;
+  const b = document.getElementById('hdrinstall');
+  if(b && !matchMedia('(display-mode: standalone)').matches) b.style.display='';
+});
+window.addEventListener('appinstalled', ()=>{ const b=document.getElementById('hdrinstall'); if(b) b.style.display='none'; });
 function notifyPrefs(){ try{ return JSON.parse(localStorage.getItem('joker_notify')||'{}'); }catch(e){ return {}; } }
 function setNotifyPref(k,v){ const p=notifyPrefs(); p[k]=v; try{ localStorage.setItem('joker_notify', JSON.stringify(p)); }catch(e){} }
 function b64uToU8(s){
@@ -868,18 +896,14 @@ function bindApp(){
       }catch(err){ hint('مش عارف أبعت الإشعار: '+(err.message||err)); }
       return;
     }
-    if(e.target.id==='ninstall'){
-      if(INSTALL_EVT){ INSTALL_EVT.prompt(); const r = await INSTALL_EVT.userChoice.catch(()=>({})); INSTALL_EVT = null; $('#ninstallhint').textContent = (r && r.outcome==='accepted') ? 'اتثبت — دور على أيقونة Joker Admin على شاشتك.' : 'ممكن تثبته من قايمة كروم ⋮ ← «تثبيت التطبيق».'; }
-      else $('#ninstallhint').textContent = 'من كروم ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
-      return;
-    }
+    if(e.target.id==='ninstall'){ await doInstall('ninstallhint'); return; }
   });
 }
 
 /* ---------- boot ---------- */
 loadCfg();
 if('serviceWorker' in navigator){
-  window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js', {scope:'./'}).catch(()=>{}); });
+  try{ navigator.serviceWorker.register('sw.js', {scope:'./'}).catch(()=>{}); }catch(e){}
 }
 if(PREVIEW){ const pb=document.getElementById('previewbar'); if(pb) pb.style.display='block'; }
 const QP = new URLSearchParams(location.search);
@@ -891,6 +915,7 @@ if(PREVIEW && QP.get('demo')==='1'){
 } else if(S.token && S.owner && S.repo){
   boot().then(()=>{ render(); selfInstall(); }).catch((e)=>{ toast('مشكلة في الاتصال: '+e.message, 5000); render(); });
 } else render();
+$('#hdrinstall').onclick = ()=> doInstall(null);
 $('#logout').onclick = ()=>{ S.token=''; S.content=null; localStorage.removeItem(LS); $('#logout').style.display='none'; $('#bar').style.display='none'; render(); };
 document.addEventListener('input', (e)=>{ if(e.target.closest('#view')) return; });
 setInterval(()=>{ if(S.token && !S.dirty) setStatus('جاهز', false); }, 60000);
